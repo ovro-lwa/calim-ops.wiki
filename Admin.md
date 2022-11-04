@@ -9,12 +9,12 @@ Then install the user's public key.
 
 If the user requires access to the `pipeline` user, add their public key.
 
+Then go to `/var/yp` and run
+`sudo make` so that new user info gets propagated.
+
 ## Access IPMI
 Current solution sans vnc on the head node is to tunnel the port 443 on the ipmi hostname to some local port. e.g.
 ```
 ssh -L 29443:<hostname-of-ipmi>:443 <some-user>@<some-gateway-node> -N
 ```
 And then go to web browser and go to `https://localhost:29443`. The https part is important. I don't think this works with the SOL console. Might need SOCKS proxy (or just get vnc on head node) for that....
-
-Then go to `/var/yp` and run
-`sudo make` so that new user info gets propagated.
