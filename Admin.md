@@ -1,3 +1,6 @@
+## If you're a sudoer...
+`sudo su ubuntu` on lwcalimhead. Then ssh over to other nodes and sudo on them. Only ubuntu is a sudoer on all nodes.
+
 ## Make new user
 Under `ubuntu`'s home directory lives `make_user.sh`. Run it with
 ```
