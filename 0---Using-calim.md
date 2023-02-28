@@ -1,6 +1,8 @@
 # Access
 In general, you can stick source code/environments in `/opt/devel/<username>/`. Keep usage in the home directory low if possible.
 
+On each node, there's currently `/data0x` for storing data (it does not have redundancy built in), and `/fast` is a fast scratch disk backed by NVMe. **Please move data off `/fast` when you are not doing active computations on them.**
+
 # Software
 Most installed software executables are in `/opt/bin` or somewhere under `/opt`.
 
