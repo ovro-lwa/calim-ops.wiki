@@ -23,3 +23,17 @@ ssh -L 29443:<hostname-of-ipmi>:443 <some-user>@<some-gateway-node> -N
 And then go to web browser and go to `https://localhost:29443`. The https part is important. I don't think this works with the SOL console. Might need SOCKS proxy (or just get vnc on head node) for that....
 
 There's also `ipmitool` that one can use to talk to ipmi.
+
+## Power on all nodes
+If the script does not live on `lwamaas`, it is the following. Replace $USER with ipmi username and $PASSWORD with password
+```bash
+#!/bin/bash
+# Use ipmi tool to talk to calim IPMI and turn nodes on.
+
+echo 'Turning on the head node..'
+ipmitool -I lan -H lwacalimheadipmi -U $USER -P $PASSWORD power on
+echo 'Wait 60s...'
+sleep 60
+echo 'Go on to the rest of the nodes.'
+for i in {00..10}; do ipmitool -I lan -H lwacalim${i}ipmi -U $USER -P $PASSWORD power on; done
+```
