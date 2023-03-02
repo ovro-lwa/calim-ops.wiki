@@ -21,3 +21,5 @@ Current solution sans vnc on the head node is to tunnel the port 443 on the ipmi
 ssh -L 29443:<hostname-of-ipmi>:443 <some-user>@<some-gateway-node> -N
 ```
 And then go to web browser and go to `https://localhost:29443`. The https part is important. I don't think this works with the SOL console. Might need SOCKS proxy (or just get vnc on head node) for that....
+
+There's also `ipmitool` that one can use to talk to ipmi.
