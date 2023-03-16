@@ -4,6 +4,8 @@ You should be in the `wheel` group on every node and should be able to `sudo` fr
 Note that the `wheel` group isn't shared on NIS (any group with GID < 1000 i.e. "system" groups isn't). So to add a user to sudoer, one needs to run the command to add them to the `wheel` group on every node.
 
 ## Make new user
+IMPORTANT: The head node hosts the NIS server, so all user/group related changes (for non-OS-defined users and groups) should be made from here.
+
 Under `ubuntu`'s home directory lives `make_user.sh`. Run it with
 ```
 sudo ./make_user.sh <username>
