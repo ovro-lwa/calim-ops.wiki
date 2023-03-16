@@ -12,7 +12,7 @@ sudo ./make_user.sh <username>
 ```
 See comments in the script for what it does and how to use in case of error.
 
-Then install the user's public key.
+Then **append** the user's public key to `authorized_keys`. There's an existing key in there meant for ssh'ing among the calim nodes.
 
 If the user requires access to the `pipeline` user, add their public key.
 
