@@ -30,3 +30,16 @@ Consult your package manager's docs for reconfiguring/moving/cleaning its packag
 
     return np.unique(times), ntimes, freqs, nfreqs, uvw.reshape(ntimes,-1,3), Nbl, ant1, ant2, nants
 `
+
+`def read_datacolumn(msname,datacolumn,ntimes,nfreqs,Nbl,startrow):
+    with tbl.table(msname, readonly=True) as t:
+        if datacolumn=='FLAG':
+            data = np.zeros((ntimes,Nbl,nfreqs,4),dtype=np.int8)
+        else:
+            data = np.zeros((ntimes,Nbl,nfreqs,4),dtype=complex)
+
+        for i in trange(ntimes,desc='Reading MS',unit='integrations',total=ntimes):
+            data[i,:,:,:] = t.getcol(datacolumn,startrow,nrow=Nbl)
+
+    return data
+`
