@@ -43,10 +43,11 @@ Consult your package manager's docs for reconfiguring/moving/cleaning its packag
 
     return data
 
+I had to call this function each time for each auto-correlation. So I send in an autocorrelations as
 
 `for k in range(352):`
-    `auto_desired = np.where(ant1==ant2)[0][k]`
-    `full_data_set = []`
-    `for i in range(len(fulldayrun_path13)):`
-                                      `full_data_set.append(read_datacolumn(fulldayrun_path13[i],'DATA',ntimes,nfreqs,1,auto_desired))`
+    auto_desired = np.where(ant1==ant2)[0][k]
+    full_data_set = []
+    for i in range(len(fulldayrun_path13)):
+                                      full_data_set.append(read_datacolumn(fulldayrun_path13[i],'DATA',ntimes,nfreqs,1,auto_desired))`
 `
