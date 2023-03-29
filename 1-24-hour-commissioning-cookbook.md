@@ -13,7 +13,8 @@ Consult your package manager's docs for reconfiguring/moving/cleaning its packag
 
 ### Script to access autocorrelations using casacore-tables
 
-`def read_metadata(msname):
+```
+def read_metadata(msname):
     with tbl.table(msname, readonly=True) as t:
         uvw    = t.getcol('UVW')
         times  = t.getcol('TIME')
@@ -29,7 +30,7 @@ Consult your package manager's docs for reconfiguring/moving/cleaning its packag
         nants = len(np.unique(ant1))
 
     return np.unique(times), ntimes, freqs, nfreqs, uvw.reshape(ntimes,-1,3), Nbl, ant1, ant2, nants
-`
+```
 
 `def read_datacolumn(msname,datacolumn,ntimes,nfreqs,Nbl,startrow):
     with tbl.table(msname, readonly=True) as t:
