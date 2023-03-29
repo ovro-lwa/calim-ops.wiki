@@ -10,3 +10,22 @@ from your home directory to see your current usage. To list directory by size, r
 du -hs -- * .[^.]*
 ```
 Consult your package manager's docs for reconfiguring/moving/cleaning its package cache/environments, etc. Codes and environments should live under `/opt/devel/<your_username>`. Data files should live under `/data0x/`. For a quick fix, first moving a big directory to `/opt/devel/<your-user-name>` and then [symbolic linking](https://www.cyberciti.biz/faq/creating-soft-link-or-symbolic-link/) it to its original location work well enough.
+
+### Script to access autocorrelations using casacore-tables
+`def read_metadata(msname):
+    with tbl.table(msname, readonly=True) as t:
+        uvw    = t.getcol('UVW')
+        times  = t.getcol('TIME')
+        ntimes = len(np.unique(times))
+
+        freqs  = get_ms_freqs(t)
+        nfreqs = len(freqs)
+
+        Nbl = int(uvw.shape[0]/ntimes)
+
+        ant1 = (t.getcol('ANTENNA1')).reshape(ntimes,-1)[0]
+        ant2 = (t.getcol('ANTENNA2')).reshape(ntimes,-1)[0]
+        nants = len(np.unique(ant1))
+
+    return np.unique(times), ntimes, freqs, nfreqs, uvw.reshape(ntimes,-1,3), Nbl, ant1, ant2, nants
+`
