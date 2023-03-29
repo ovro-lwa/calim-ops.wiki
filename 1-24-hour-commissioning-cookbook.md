@@ -32,7 +32,8 @@ def read_metadata(msname):
     return np.unique(times), ntimes, freqs, nfreqs, uvw.reshape(ntimes,-1,3), Nbl, ant1, ant2, nants
 ```
 
-`def read_datacolumn(msname,datacolumn,ntimes,nfreqs,Nbl,startrow):
+```
+def read_datacolumn(msname,datacolumn,ntimes,nfreqs,Nbl,startrow):
     with tbl.table(msname, readonly=True) as t:
         if datacolumn=='FLAG':
             data = np.zeros((ntimes,Nbl,nfreqs,4),dtype=np.int8)
@@ -43,12 +44,13 @@ def read_metadata(msname):
             data[i,:,:,:] = t.getcol(datacolumn,startrow,nrow=Nbl)
 
     return data
-
+```
 I had to call this function each time for each auto-correlation. So I send in an autocorrelations as
 
-`for k in range(352):`
+```for k in range(352):`
     auto_desired = np.where(ant1==ant2)[0][k]
     full_data_set = []
     for i in range(len(fulldayrun_path13)):
-                                      full_data_set.append(read_datacolumn(fulldayrun_path13[i],'DATA',ntimes,nfreqs,1,auto_desired))`
+                                      full_data_set.append(read_datacolumn(fulldayrun_path13[i],'DATA',ntimes,nfreqs,1,auto_desired))
+```
 `
