@@ -7,7 +7,7 @@ All calim nodes are accessible from `lwamaas`. Use the usual tunneling setting. 
 `ssh -Y -C -c aes128-cbc xxx@host` seems to be a good set of options for X forwarding (i.e. using GUI). It enables compression and uses a faster cipher.
 
 ### Spaces
-In general, you can stick source code/environments in `/opt/devel/<username>/`. Keep usage in the home directory low if possible.
+In general, you can stick source code/environments in `/opt/devel/<username>/`. Keep usage in the home directory low if possible. Current quota for each user is 3GB. Run `du -sh .` under your home directory to see your current usage.
 
 On each node, there's currently `/data0x` for storing data (it does not have redundancy built in), and `/fast` is a fast scratch disk backed by NVMe. **Please move data off `/fast` when you are not doing active computations on them.**
 
