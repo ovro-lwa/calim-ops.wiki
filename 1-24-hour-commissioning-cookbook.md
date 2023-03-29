@@ -47,7 +47,7 @@ def read_datacolumn(msname,datacolumn,ntimes,nfreqs,Nbl,startrow):
 ```
 I had to call this function each time for each auto-correlation. So I send in an autocorrelations as
 
-```for k in range(352):`
+```for k in range(352):
     auto_desired = np.where(ant1==ant2)[0][k]
     full_data_set = []
     for i in range(len(fulldayrun_path13)):
