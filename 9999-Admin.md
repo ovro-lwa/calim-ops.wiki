@@ -16,9 +16,6 @@ Then **append** the user's public key to `authorized_keys`. There's an existing 
 
 If the user requires access to the `pipeline` user, add their public key.
 
-Then go to `/var/yp` and run
-`sudo make` so that new user info gets propagated.
-
 # IPMI
 Note that one can use `ipmitool` from lwamaas to access the ipmis programmatically. It's nice. For example...
 ## Power on all nodes
