@@ -26,3 +26,9 @@ Then
 sudo dnf remove redis
 sudo dnf install redis-stack-server
 ```
+
+Then
+```
+sudo systemctl enable redis-stack-server
+sudo systemctl start redis-stack-server
+```
