@@ -15,6 +15,7 @@ And then
 ```
 sudo systemctl enable rabbitmq-server
 sudo systemctl start rabbitmq-server
+```
 
 # redis
 Added `/etc/yum.repos.d/redis.repo`. 
