@@ -11,6 +11,11 @@ rpm --import 'https://dl.cloudsmith.io/public/rabbitmq/rabbitmq-server/gpg.9F458
 
 Added `/etc/yum.repos.d/rabbitmq.repo`. 
 
+And then
+```
+sudo systemctl enable rabbitmq-server
+sudo systemctl start rabbitmq-server
+
 # redis
 Added `/etc/yum.repos.d/redis.repo`. 
 
