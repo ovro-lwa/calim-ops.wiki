@@ -21,10 +21,12 @@ This is done with elasticsearch (the search & storage backend) + fluentd (the lo
 A calyptia-fluentd service (which is just an easier distribution of fluentd) runs on each node and is configured to collect logs from systemd and various log files, format them, and forward them to the fluentd instance running in one of the containers, which turns them into logstash format (which elasticsearch recognizes) and forwards them to elasticsearch. Elasticsearch makes them searchable, fast.
 
 # Ingestion status
+
 GPU nodes: nope
 
 all the mcs stuff (grafana, influx, etcd): nope
 
+### systemd/syslog
 all systemd logs on calim09 and calim10 and lwastor00 (the lustre mds): via log_name lwacalim10 and lwacalim09 and lwastormds. Filter by `cmd` for calim09, calim10, and filter by `ident` on lwastor00 are useful.
 
 storage oss nodes kernel logs are under their host names lwastor01 etc (with a lot of filtering and we should only see lustre and kernel related things). Filter by `ident` is useful.
