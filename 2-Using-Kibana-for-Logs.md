@@ -1,5 +1,5 @@
 # Quickstart
-Kibana is a web interface that lets you search through logs. It runs on lwacalim10:5601.
+Kibana is a web interface that lets you search through logs. It runs on lwacalim10:5601. Logs are kept for 14 days.
 
 When you get to the kibana, click on the menu icon in the upper left corner. In "recently viewed" there are a few saved searches for subsystems. Or click on "Discover" to look at all the log entries.
 
