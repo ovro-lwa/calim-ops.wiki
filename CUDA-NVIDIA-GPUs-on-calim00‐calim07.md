@@ -15,3 +15,9 @@ I did not want the GUI to use the GPUs so I did the following instead of module 
 sudo dnf install cuda-toolkit-12-2 nvidia-driver-cuda kmod-nvidia-latest-dkms nvidia-driver nvidia-driver-NVML
 ```
 then make sure that `/etc/X11/xorg.conf.d/` does not have the nvidia entry in it.
+
+Enable the persistence daemon to reduce latency
+
+```
+sudo systemctl enable --now  nvidia-persistenced
+```
