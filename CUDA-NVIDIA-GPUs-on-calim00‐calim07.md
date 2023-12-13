@@ -3,9 +3,9 @@ https://docs.nvidia.com/cuda/cuda-installation-guide-linux/
 This doc has gotten quite good. In particular https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#common-instructions-for-rhel-8-rocky-8.
 
 ```
-sudo dnf config-manager --set-enabled cuda-rhel8-x86_64
 sudo dnf config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel8/x86_64/cuda-rhel8.repo
-sudo dnf install cuda-toolkit-12-2 nvidia-driver-cuda nvidia-driver-devel kmod-nvidia-latest-dkms
+sudo dnf config-manager --set-enabled cuda-rhel8-x86_64
+sudo dnf install cuda-toolkit-12-2 nvidia-driver-cuda kmod-nvidia-latest-dkms nvidia-driver nvidia-driver-NVML
 sudo dnf config-manager --set-disabled cuda-rhel8-x86_64
 ```
 
