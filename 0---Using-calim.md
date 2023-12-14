@@ -21,7 +21,7 @@ The drop-in replacement for `docker` on RHEL is `podman`. Just call `podman` lik
 # Containers
 We are using `podman` for containers. It is a drop-in replacement for `docker`.
 
-Typically root access is needed for running containers. Rootless podman can be enabled on request.
+Typically root access is needed for running containers. Rootless podman can be enabled on request to an administrator [(Rootless-podman)](https://github.com/ovro-lwa/calim-ops/wiki/Rootless-podman)
 
 # Resources
 
