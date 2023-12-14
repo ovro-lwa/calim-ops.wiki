@@ -1,3 +1,6 @@
+## Rule number one
+**Do not ever run `dnf update -y`. This updates all packages and likely will break things. **
+
 ## If you're a sudoer...
 You should be in the `wheel` group on every node and should be able to `sudo` from anywhere.
 
