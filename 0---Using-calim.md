@@ -18,6 +18,11 @@ The drop-in replacement for `docker` on RHEL is `podman`. Just call `podman` lik
 
 `conda` is available and you can create your own environment. The `base` environment is very minimal and shared by all users and read only. `mamba` is a faster drop-in replacement for resolving dependencies for `conda`.
 
+# Containers
+We are using `podman` for containers. It is a drop-in replacement for `docker`.
+
+Typically root access is needed for running containers. Rootless podman can be enabled on request.
+
 # Resources
 
 # Internet interfaces
