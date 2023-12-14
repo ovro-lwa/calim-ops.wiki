@@ -22,9 +22,11 @@ A calyptia-fluentd service (which is just an easier distribution of fluentd) run
 
 # Ingestion status
 
-GPU nodes: nope
-
-all the mcs stuff (grafana, influx, etcd): nope
+Summary:
+- all systemd logs on calim09 and calim10 and lwastor00 (including data recorders, grafana, influx, etcd, scheduler)
+- snap2-etcd log files are tailed and under logname snap- (e.g. snap.home.pipeline.logs.lwa-feng-etcdsnap07.out).
+- storage oss nodes kernel logs are under their host names lwastor01 etc (with a lot of filtering and we should only see lustre and kernel related things) .
+- no GPU nodes yet
 
 ### systemd/syslog
 all systemd logs on calim09 and calim10 and lwastor00 (the lustre mds): via log_name lwacalim10 and lwacalim09 and lwastormds. Filter by `cmd` for calim09, calim10, and filter by `ident` on lwastor00 are useful.
