@@ -1,7 +1,9 @@
 Here are the setups needed for rootless podman. Right now, containers are not shared across nodes (i.e. they are run on a per-node basis).
 
 ### for the sudoer
-Do the https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md#etcsubuid-and-etcsubgid-configuration
+Use the ansible playbook at https://github.com/ovro-lwa/ansible/tree/main/calim-only/apply-subuid-subgid
+
+Do https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md#etcsubuid-and-etcsubgid-configuration
 
 ### for the user
 The `storage.conf` need to look like. Note switching <uid> and nkosogor to whoever is using things. `/data10` to whichever node one is on.
