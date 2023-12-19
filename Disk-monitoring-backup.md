@@ -1,5 +1,6 @@
 All of the following are run through systemd timers. Make sure they stay alive.
 
+# scrubbing
 ### OST zfs scrubbing
 TODO: come up with a schedule
 
@@ -12,3 +13,6 @@ TODO: come up with a schedule
 `fstrim` runs on all nodes. It's TLC for SSDs.
 
 `zfs-scrub` on all calim nodes. 
+
+# backups
+TODO: MDT block-level backup. home directory and opt backup + snapshots.
