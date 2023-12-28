@@ -1,6 +1,6 @@
 
-### lwastor07a 2023-12-28
-
+### lwastor07a 2023-12-28T22:27:18
+[lwastor07-2023-12-28-dmesg.txt](https://gist.github.com/yupinghuang/34d0b465b10e68aa4cac80f79bfc42f1)
 ```
   pool: lwastor07a
  state: DEGRADED
