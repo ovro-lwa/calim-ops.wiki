@@ -8,8 +8,9 @@ See also https://github.com/ovro-lwa/lwa-issues/issues/503.
 
 ## lwastor04a
 ### 2023-12-26T19:23:19
-This was over a few hours.
+This went on for a few hours.
 [dmesg-lwastor04a.txt](https://gist.github.com/yupinghuang/6c53536c30a8c1372c2a6a5de6fb67c8)
+```
   pool: lwastor04a
  state: DEGRADED
 status: One or more devices are faulted in response to persistent errors.
@@ -34,7 +35,7 @@ config:
 	    wwn-0x5000cca2b66599c0  ONLINE       0     0     0
 	    wwn-0x5000cca2b6669950  DEGRADED   889     0     0  too many errors
 	    wwn-0x5000cca2b4cbe9bc  DEGRADED    32     0     0  too many errors
-
+```
 ```
 Dec 26 19:23:38 lwastor04 zed[659514]: eid=61 class=statechange pool='lwastor04a' vdev=wwn-0x5000cca2b4ce3e34-part1 vdev_state=FAULTED
 Dec 26 19:37:17 lwastor04 zed[1260053]: eid=95 class=statechange pool='lwastor04a' vdev=wwn-0x5000cca2b4cbe800-part1 vdev_state=FAULTED
