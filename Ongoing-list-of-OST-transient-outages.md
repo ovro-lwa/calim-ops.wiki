@@ -1,3 +1,60 @@
+## lwastor04
+### 2023-12-26T19:23:19
+
+## lwastor04a
+### 2023-12-26T19:23:19
+This was over a few hours.
+[dmesg-lwastor04a.txt](https://gist.github.com/yupinghuang/6c53536c30a8c1372c2a6a5de6fb67c8)
+  pool: lwastor04a
+ state: DEGRADED
+status: One or more devices are faulted in response to persistent errors.
+	Sufficient replicas exist for the pool to continue functioning in a
+	degraded state.
+action: Replace the faulted device, or use 'zpool clear' to mark the device
+	repaired.
+config:
+
+	NAME                        STATE     READ WRITE CKSUM
+	lwastor04a                  DEGRADED     0     0     0
+	  raidz2-0                  DEGRADED    53     0     0
+	    wwn-0x5000cca2b4cc0ee4  ONLINE       0     0     0
+	    wwn-0x5000cca2b66c3790  DEGRADED    31     0     0  too many errors
+	    wwn-0x5000cca2b4cbe800  FAULTED     16     0     0  too many errors
+	    wwn-0x5000cca2b65a2040  ONLINE       0     0     0
+	    wwn-0x5000cca2b65925e8  ONLINE       0     0     0
+	    wwn-0x5000cca2b4cedcb4  DEGRADED   292     0     0  too many errors
+	    wwn-0x5000cca2b663f03c  DEGRADED   576     0     1  too many errors
+	    wwn-0x5000cca2b4ce3e34  FAULTED     25     0     0  too many errors
+	    wwn-0x5000cca2b65d03fc  DEGRADED   664     0     0  too many errors
+	    wwn-0x5000cca2b66599c0  ONLINE       0     0     0
+	    wwn-0x5000cca2b6669950  DEGRADED   889     0     0  too many errors
+	    wwn-0x5000cca2b4cbe9bc  DEGRADED    32     0     0  too many errors
+
+```
+Dec 26 19:23:38 lwastor04 zed[659514]: eid=61 class=statechange pool='lwastor04a' vdev=wwn-0x5000cca2b4ce3e34-part1 vdev_state=FAULTED
+Dec 26 19:37:17 lwastor04 zed[1260053]: eid=95 class=statechange pool='lwastor04a' vdev=wwn-0x5000cca2b4cbe800-part1 vdev_state=FAULTED
+Dec 26 20:13:23 lwastor04 zed[2476258]: eid=129 class=statechange pool='lwastor04a' vdev=wwn-0x5000cca2b4cbe9bc-part1 vdev_state=FAULTED
+Dec 26 20:13:23 lwastor04 zed[2476265]: eid=131 class=statechange pool='lwastor04a' vdev=wwn-0x5000cca2b4cbe9bc-part1 vdev_state=DEGRADED
+Dec 26 20:27:34 lwastor04 zed[3483348]: eid=204 class=statechange pool='lwastor04a' vdev=wwn-0x5000cca2b4cedcb4-part1 vdev_state=FAULTED
+Dec 26 20:27:34 lwastor04 zed[3483355]: eid=205 class=statechange pool='lwastor04a' vdev=wwn-0x5000cca2b4cedcb4-part1 vdev_state=DEGRADED
+Dec 26 20:43:24 lwastor04 zed[1056182]: eid=260 class=statechange pool='lwastor04a' vdev=wwn-0x5000cca2b65d03fc-part1 vdev_state=FAULTED
+Dec 26 20:43:24 lwastor04 zed[1056207]: eid=261 class=statechange pool='lwastor04a' vdev=wwn-0x5000cca2b65d03fc-part1 vdev_state=DEGRADED
+Dec 26 21:01:31 lwastor04 zed[3672859]: eid=327 class=statechange pool='lwastor04a' vdev=wwn-0x5000cca2b66c3790-part1 vdev_state=FAULTED
+Dec 26 21:01:31 lwastor04 zed[3672864]: eid=328 class=statechange pool='lwastor04a' vdev=wwn-0x5000cca2b66c3790-part1 vdev_state=DEGRADED
+Dec 26 22:00:43 lwastor04 zed[919908]: eid=1210 class=statechange pool='lwastor04a' vdev=wwn-0x5000cca2b663f03c-part1 vdev_state=DEGRADED
+Dec 26 22:00:43 lwastor04 zed[919906]: eid=1209 class=statechange pool='lwastor04a' vdev=wwn-0x5000cca2b663f03c-part1 vdev_state=FAULTED
+Dec 26 23:34:42 lwastor04 zed[2580409]: eid=2822 class=statechange pool='lwastor04a' vdev=wwn-0x5000cca2b6669950-part1 vdev_state=FAULTED
+Dec 26 23:34:42 lwastor04 zed[2580433]: eid=2823 class=statechange pool='lwastor04a' vdev=wwn-0x5000cca2b6669950-part1 vdev_state=DEGRADED
+```
+
+`zfs scrub` revealed 4 checksum errors. But `smartctl` turned out alright.
+```
+Dec 27 09:38:44 lwastor04 zed[1562258]: eid=2917 class=checksum pool='lwastor04a' vdev=wwn-0x5000cca2b4cedcb4-part1 size=4096 offset=5169188585472 priority=4 err=0 flags=0x1008b0 bookmark=530:11777928:0:10
+Dec 27 15:06:11 lwastor04 zed[1413579]: eid=2918 class=checksum pool='lwastor04a' vdev=wwn-0x5000cca2b663f03c-part1 size=4096 offset=15181647106048 priority=4 err=0 flags=0x1000b0 bookmark=530:6202372:0:1844674>
+Dec 27 18:31:50 lwastor04 zed[1642450]: eid=2919 class=checksum pool='lwastor04a' vdev=wwn-0x5000cca2b4cedcb4-part1 size=4096 offset=17203725524992 priority=4 err=0 flags=0x1008b0 bookmark=530:12618157:0:9
+Dec 27 18:31:50 lwastor04 zed[1642451]: eid=2920 class=checksum pool='lwastor04a' vdev=wwn-0x5000cca2b4cedcb4-part1 size=4096 offset=17203725492224 priority=4 err=0 flags=0x1008b0 bookmark=530:12618157:0:11
+
+```
 
 ## lwastor07a
 ### 2023-12-28T22:27:18
