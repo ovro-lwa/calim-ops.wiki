@@ -59,3 +59,36 @@ config:
 	    wwn-0x5000cca2b6509620  ONLINE       0     0     0
 	    wwn-0x5000cca2b65e247c  ONLINE       0     0     0
 ```
+
+## Bonus: disappearance of a lwastor05 disk
+```
+Oct 19 08:30:17 lwastor05 smartd[5314]: Device: /dev/sdl, open() of SCSI device failed: No such device
+```
+```
+[ubuntu@lwastor05 ~]$ zpool status
+  pool: lwastor05
+ state: DEGRADED
+status: One or more devices has been removed by the administrator.
+      Sufficient replicas exist for the pool to continue functioning in a
+      degraded state.
+action: Online the device using zpool online' or replace the device with
+      'zpool replace'.
+  scan: resilvered 127M in 00:00:02 with 0 errors on Wed Oct 18 19:50:17 2023
+config:
+
+      NAME                        STATE     READ WRITE CKSUM
+      lwastor05                   DEGRADED     0     0     0
+        raidz2-0                  DEGRADED     0     0     0
+          wwn-0x5000cca2b664eaa8  ONLINE       0     0     0
+          wwn-0x5000cca2b662aff8  ONLINE       0     0     0
+          wwn-0x5000cca2b66604dc  ONLINE       0     0     0
+          wwn-0x5000cca2b6641af8  ONLINE       0     0     0
+          wwn-0x5000cca2b660ee44  ONLINE       0     0     0
+          wwn-0x5000cca2b65cf494  ONLINE       0     0     0
+          wwn-0x5000cca2b4cd3408  ONLINE       0     0     0
+          wwn-0x5000cca2b6611664  ONLINE       0     0     0
+          wwn-0x5000cca2b661afe8  ONLINE       0     0     0
+          wwn-0x5000cca2b65fea4c  REMOVED      0     0     0
+          wwn-0x5000cca2b659425c  ONLINE       0     0     0
+          wwn-0x5000cca2b66651f4  ONLINE       0     0     0
+```
