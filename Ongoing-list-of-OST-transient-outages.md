@@ -122,7 +122,7 @@ config:
 	    wwn-0x5000cca2b65e247c  ONLINE       0     0     0
 ```
 
-## Bonus: disappearance of a lwastor05 disk
+## Bonus: disappearance of a lwastor05 disk 2023-10-19
 ```
 Oct 19 08:30:17 lwastor05 smartd[5314]: Device: /dev/sdl, open() of SCSI device failed: No such device
 ```
