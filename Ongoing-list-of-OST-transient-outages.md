@@ -1,5 +1,10 @@
 ## lwastor04
-### 2023-12-26T19:23:19
+### 2023-12-17T10:10:57
+```
+  pool: lwastor04
+	    wwn-0x5000cca2ab4c24ec  FAULTED     15     0     0  too many errors
+```
+See also https://github.com/ovro-lwa/lwa-issues/issues/503.
 
 ## lwastor04a
 ### 2023-12-26T19:23:19
