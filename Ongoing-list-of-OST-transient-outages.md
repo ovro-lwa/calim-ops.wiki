@@ -1,6 +1,8 @@
 ## lwastor01a
 ### 2023-12-22T19:25:16
 read errors from `wwn-0x5000cca2b6641874`.
+### 2023-12-25T03:12:40
+same drive
 
 ## lwastor04
 ### 2023-12-17T10:10:57
