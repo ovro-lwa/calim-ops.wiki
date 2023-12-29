@@ -99,7 +99,7 @@ config:
 	    wwn-0x5000cca2b65d2f54  ONLINE       0     0     0
 ```
 ## lwastor08
-### Dec 24 10:07:53 2023
+### 2023-12-24T10:07:53
 [lwastor08-2023-12-24-dmesg.txt ](https://gist.github.com/yupinghuang/e015845ead9e636fe7926c9fc1d3e352)
 ```
   pool: lwastor08
