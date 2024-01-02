@@ -24,6 +24,14 @@ same drive
 ```
 See also https://github.com/ovro-lwa/lwa-issues/issues/503.
 
+### 2024-01-02T02:51:10
+oh crap it's a different disk
+```
+  pool: lwastor04
+
+	    wwn-0x5000cca2ab47c278  FAULTED     13     0     0  too many errors
+```
+
 ## lwastor04a
 ### 2023-12-26T19:23:19
 This went on for a few hours.
