@@ -10,6 +10,12 @@ read errors from `wwn-0x5000cca2b6641874`.
 ### 2023-12-25T03:12:40
 same drive
 
+## lwastor01b
+### 2024-01-02T01:39:31
+```
+	    wwn-0x5000cca2b66344c8  FAULTED     11     0     0  too many errors
+```
+
 ## lwastor04
 ### 2023-12-17T10:10:57
 ```
