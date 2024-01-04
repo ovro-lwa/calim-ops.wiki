@@ -87,6 +87,10 @@ Dec 27 18:31:50 lwastor04 zed[1642450]: eid=2919 class=checksum pool='lwastor04a
 Dec 27 18:31:50 lwastor04 zed[1642451]: eid=2920 class=checksum pool='lwastor04a' vdev=wwn-0x5000cca2b4cedcb4-part1 size=4096 offset=17203725492224 priority=4 err=0 flags=0x1008b0 bookmark=530:12618157:0:11
 
 ```
+### 2024-01-04T08:27:28
+```
+	    wwn-0x5000cca2b6669950  FAULTED     11     0     0  too many errors
+```
 
 ## lwastor07a
 ### 2023-12-28T22:27:18
