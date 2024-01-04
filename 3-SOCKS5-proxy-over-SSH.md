@@ -20,6 +20,7 @@ Nothing will return, the command will hang. This will set up a SOCKS5 proxy on y
 function FindProxyForURL(url, host) {
     if (shExpMatch(url, "*mcs.pvt*")) return 'SOCKS5 localhost:8157';
     if (shExpMatch(url, "*lwacalim.internal*")) return 'SOCKS5 localhost:8157';
+    if (shExpMatch(url, "*lwa.pvt*")) return 'SOCKS5 localhost:8157';
     return 'DIRECT';
 }
 ```
