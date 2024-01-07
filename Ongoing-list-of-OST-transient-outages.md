@@ -16,6 +16,12 @@ same drive
 	    wwn-0x5000cca2b66344c8  FAULTED     11     0     0  too many errors
 ```
 
+### 2024-01-07T13:17:48
+
+```
+	    wwn-0x5000cca2b66344c8  FAULTED    753     0     0  too many errors
+```
+
 ## lwastor04
 ### 2023-12-17T10:10:57
 ```
