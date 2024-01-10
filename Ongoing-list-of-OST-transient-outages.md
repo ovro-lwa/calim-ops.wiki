@@ -4,6 +4,11 @@
 wwn-0x5000cca2b67d5014  FAULTED     12     0     0  too many errors
 ```
 
+### 2024-01-09T22:55:00
+```
+	    wwn-0x5000cca2b67d5014  FAULTED     12    25     0  too many errors
+```
+
 ## lwastor01a
 ### 2023-12-22T19:25:16
 read errors from `wwn-0x5000cca2b6641874`.
