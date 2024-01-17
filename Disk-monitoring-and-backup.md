@@ -25,3 +25,6 @@ home directory backup is daily to `/data00/home-bak`, with 2 zfs snapshots (`/da
 `/opt` backup is weekly to `/data00/opt-bak` with one snapshot.
 
 Lustre MDT backup at `data00/mdt-bak/mdt.img` is a device-level backup (https://doc.lustre.org/lustre_manual.xhtml#backup_device). It's for disaster recovery. Might want to run it every time lustre is unmounted (so that it is consistent) and make a snapshot. Otherwise it is run once per month.
+
+# rescue backups
+`rear` https://github.com/rear/rear for calim nodes lives under `/data00/os-backup` (over NFS). We should be able to use IPMI to mount the rescue image and recover a node from there.
