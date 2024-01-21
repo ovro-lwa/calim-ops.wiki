@@ -1,3 +1,9 @@
+## lwastor03a
+### 2024-01-20T21:29:56
+```
+	    wwn-0x5000cca2b661d5e8  FAULTED     12    15     0  too many errors
+```
+
 ## lwastor02a
 ### 2024-01-04T08:38:49
 no error count in `zpool status` but dmesg does show the same `hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK` read errors.
