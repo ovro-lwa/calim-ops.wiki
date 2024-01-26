@@ -1,3 +1,9 @@
+## lwastor03
+### Fri Jan 26 18:37:03 2024
+```
+	    wwn-0x5000cca2b4c90404  FAULTED     10     0     0  too many errors
+```
+
 ## lwastor03a
 ### 2024-01-20T21:29:56
 ```
