@@ -37,6 +37,8 @@ wwn-0x5000cca2b67d5014  FAULTED     12     0     0  too many errors
 read errors from `wwn-0x5000cca2b6641874`.
 ### 2023-12-25T03:12:40
 same drive
+### 2024-02-08T00:45:35
+read errors from `wwn-0x5000cca2b4c98f00`
 
 ## lwastor01b
 ### 2024-01-02T01:39:31
