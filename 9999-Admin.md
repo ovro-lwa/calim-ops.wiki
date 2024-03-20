@@ -28,7 +28,7 @@ Home directory: see https://github.com/ovro-lwa/calim-ops/wiki/home-directory-qu
 
 Lustre: https://docs.aws.amazon.com/fsx/latest/LustreGuide/lustre-quotas.html is pretty good docs. Currently I am only doing per-user quota.
 
-`lfs quota -u <username> -v /lustre` gives you quota for a certain user.
+`lfs quota -u <username> /lustre` gives you quota for a certain user.
 
 `sudo lfs setquota -u <users> -b 600000000000 -B 600000000000 /lustre` sets both soft and hard size limit to units of KB.
 
