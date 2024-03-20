@@ -22,6 +22,17 @@ sudo ./make_user.sh
 ```
 It will ask you for info on the user. See comments in the script for what it does and how to use in case of error.
 
+## Disk quotas
+Home directory: see https://github.com/ovro-lwa/calim-ops/wiki/home-directory-quota-setup
+
+Lustre: https://docs.aws.amazon.com/fsx/latest/LustreGuide/lustre-quotas.html is pretty good docs. Currently I am only doing per-user quota.
+
+`lfs quota -u <username> -v /lustre` gives you quota for a certain user.
+
+`sudo lfs setquota -u <users> -b 600000000000 -B 600000000000 /lustre` sets both soft and hard size limit to units of KB.
+
+There's also `-i 500000 -I 500000` that sets number-of-file limits.
+
 # IPMI
 Note that one can use `ipmitool` from lwamaas to access the ipmis programmatically. It's nice. For example...
 ## Power on all nodes
