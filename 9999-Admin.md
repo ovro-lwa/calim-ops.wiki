@@ -7,17 +7,20 @@ You should be in the `wheel` group on every node and should be able to `sudo` fr
 Note that the `wheel` group isn't shared on NIS (any group with GID < 1000 i.e. "system" groups isn't). So to add a user to sudoer, one needs to run the command to add them to the `wheel` group on every node.
 
 ## Make new user
-IMPORTANT: The head node hosts the NIS server, so all user/group related changes (for non-OS-defined users and groups) should be made from here.
+Users are managed with RedHat IdM [https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_identity_management/index](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_identity_management/index) these days. It's basically LDAP + Keberos + CA cert. The management node is lwacalimhead.
+
+To make new user, first run `kinit admin` on lwacalimhead and authenticate with the usual password. Then run something like
+
+```
+ipa user-add mrlalond --first='Marc-Olivier' --last=Lalonde --shell=/bin/bash --sshpubkey='ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCuBi7gN+tGLXyFPKwlpf4ipW5/8QWUt/dcL+u2zKInUp5M4XdZRC2n/I2kOQD9r99zXWwZHLddedQjKglW/+yvVH+AMWtSsieyd8QZ1jgPqU/Ab1eTERtPSMS//0E4PKAWwchh9tGouJnpzXiRANgBwsXG7has8HwGSOSt54veMJHh3BMzUcYXcOzzDAqPnqvtGLTxEK5bA2+8oF/LOcyTNv2Lydj4LZhE1Ifc8mjo4fXEt2SDVFR8ZMyATeLKtoAKuUJS70SmPVIBDhbYtGwvqD9190tn45a22B4VJXM3HQKeGQt2VwPqWYaTCV3Kpj4XkVwzcyojXIyh9UAPByDieyGk7C6dx1Kt9HoCbql7dw5iKCE7VRUjwnjR53oNsgpapBUOX140T0rDkCisj+xe6xH3ImsLbtDfigmIgaKnz8ZoVPyWFyqF1ZcXBimhQEl75JSYWfyaJV6H8iUtE2DWaCMrjd9ri4F5xpZo7RY2VWz+zbMbokH+isJ4lizpoLs= mrlalond@asu.edu'
+```
+with the keys and names replaced with the user's.
 
 Under `ubuntu`'s home directory lives `make_user.sh`. Run it with
 ```
 sudo ./make_user.sh <username>
 ```
 See comments in the script for what it does and how to use in case of error.
-
-Then **append** the user's public key to `authorized_keys`. There's an existing key in there meant for ssh'ing among the calim nodes.
-
-If the user requires access to the `pipeline` user, add their public key.
 
 # IPMI
 Note that one can use `ipmitool` from lwamaas to access the ipmis programmatically. It's nice. For example...
