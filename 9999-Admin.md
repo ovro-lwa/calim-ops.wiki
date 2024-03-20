@@ -3,7 +3,7 @@ The package manager for our redhat is dnf, it's a drop-in replacement for yum.
 
 **Do not ever run** `dnf update -y`. **This updates all packages and likely will break things.** Check with another person before installing software.
 
-If you're a sudoer, you should be in the `wheel` group on every node and should be able to `sudo` from anywhere. To add another user, use something like
+If you're a sudoer, you should be in the `wheel` group [(https://en.wikipedia.org/wiki/Wheel_(computing))](https://en.wikipedia.org/wiki/Wheel_(computing)) on every node and should be able to `sudo` from anywhere. To add another user, use something like
 
 ```
 pdsh -w lwacalim[00-10] sudo adduser <username> wheel
