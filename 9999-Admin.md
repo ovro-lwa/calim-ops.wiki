@@ -8,6 +8,7 @@ If you're a sudoer, you should be in the `wheel` group https://en.wikipedia.org/
 ```
 pdsh -w lwacalim[00-10] 'sudo usermod -a -G wheel <username>'
 ```
+Don't forget lwacalimhead too.
 
 # Make new user
 Users are managed with RedHat IdM [https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_identity_management/index](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_identity_management/index). It's basically LDAP + Kerberos + TLS + DNS. The management node is lwacalimhead (which is also the authoritative DNS server for the calim.mcs.pvt domain). User credentials are synchronized across the cluster and used by sssd to authenticate users.
