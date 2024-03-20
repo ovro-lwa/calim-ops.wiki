@@ -1,17 +1,15 @@
-## Rule number one
+# Intro
+The package manager for our redhat is dnf, it's a drop-in replacement for yum.
+
 **Do not ever run** `dnf update -y`. **This updates all packages and likely will break things.** Check with another person before installing software.
 
-## If you're a sudoer...
-You should be in the `wheel` group on every node and should be able to `sudo` from anywhere. To add another user, use something like
+If you're a sudoer, you should be in the `wheel` group on every node and should be able to `sudo` from anywhere. To add another user, use something like
 
 ```
 pdsh -w lwacalim[00-10] sudo adduser <username> wheel
 ```
 
-## ansible
-Some of the more complicated maintenance tasks are done with ansible runbooks at https://github.com/ovro-lwa/ansible. The yaml files are things that get run by ansible. Typically they contain descriptions of what they do.
-
-## Make new user
+# Make new user
 Users are managed with RedHat IdM [https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_identity_management/index](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_identity_management/index). It's basically LDAP + Kerberos + TLS + DNS. The management node is lwacalimhead (which is also the authoritative DNS server for the calim.mcs.pvt domain). User credentials are synchronized across the cluster and used by sssd to authenticate users.
 
 To make new user, first `su ubuntu` to become the ubuntu user.
@@ -22,7 +20,10 @@ sudo ./make_user.sh
 ```
 It will ask you for info on the user. See comments in the script for what it does and how to use in case of error.
 
-## Disk quotas
+# ansible
+Some of the more complicated maintenance tasks are done with ansible runbooks at https://github.com/ovro-lwa/ansible. The yaml files are things that get run by ansible. Typically they contain descriptions of what they do.
+
+# Disk quotas
 Home directory: see https://github.com/ovro-lwa/calim-ops/wiki/home-directory-quota-setup
 
 Lustre: https://docs.aws.amazon.com/fsx/latest/LustreGuide/lustre-quotas.html is pretty good docs. Currently I am only doing per-user quota.
