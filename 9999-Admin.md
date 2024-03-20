@@ -1,26 +1,26 @@
 ## Rule number one
-**Do not ever run** `dnf update -y`. **This updates all packages and likely will break things.**
+**Do not ever run** `dnf update -y`. **This updates all packages and likely will break things.** Check with another person before installing software.
 
 ## If you're a sudoer...
-You should be in the `wheel` group on every node and should be able to `sudo` from anywhere.
+You should be in the `wheel` group on every node and should be able to `sudo` from anywhere. To add another user, use something like
 
-Note that the `wheel` group isn't shared on NIS (any group with GID < 1000 i.e. "system" groups isn't). So to add a user to sudoer, one needs to run the command to add them to the `wheel` group on every node.
+```
+pdsh -w lwacalim[00-10] sudo adduser <username> wheel
+```
+
+## ansible
+Some of the more complicated maintenance tasks are done with ansible runbooks at https://github.com/ovro-lwa/ansible. The yaml files are things that get run by ansible. Typically they contain descriptions of what they do.
 
 ## Make new user
-Users are managed with RedHat IdM [https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_identity_management/index](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_identity_management/index) these days. It's basically LDAP + Keberos + CA cert. The management node is lwacalimhead.
+Users are managed with RedHat IdM [https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_identity_management/index](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_identity_management/index). It's basically LDAP + Kerberos + TLS + DNS. The management node is lwacalimhead (which is also the authoritative DNS server for the calim.mcs.pvt domain). User credentials are synchronized across the cluster and used by sssd to authenticate users.
 
-To make new user, first run `kinit admin` on lwacalimhead and authenticate with the usual password. Then run something like
-
-```
-ipa user-add mrlalond --first='Marc-Olivier' --last=Lalonde --shell=/bin/bash --sshpubkey='ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCuBi7gN+tGLXyFPKwlpf4ipW5/8QWUt/dcL+u2zKInUp5M4XdZRC2n/I2kOQD9r99zXWwZHLddedQjKglW/+yvVH+AMWtSsieyd8QZ1jgPqU/Ab1eTERtPSMS//0E4PKAWwchh9tGouJnpzXiRANgBwsXG7has8HwGSOSt54veMJHh3BMzUcYXcOzzDAqPnqvtGLTxEK5bA2+8oF/LOcyTNv2Lydj4LZhE1Ifc8mjo4fXEt2SDVFR8ZMyATeLKtoAKuUJS70SmPVIBDhbYtGwvqD9190tn45a22B4VJXM3HQKeGQt2VwPqWYaTCV3Kpj4XkVwzcyojXIyh9UAPByDieyGk7C6dx1Kt9HoCbql7dw5iKCE7VRUjwnjR53oNsgpapBUOX140T0rDkCisj+xe6xH3ImsLbtDfigmIgaKnz8ZoVPyWFyqF1ZcXBimhQEl75JSYWfyaJV6H8iUtE2DWaCMrjd9ri4F5xpZo7RY2VWz+zbMbokH+isJ4lizpoLs= mrlalond@asu.edu'
-```
-with the keys and names replaced with the user's.
+To make new user, first `su ubuntu` to become the ubuntu user.
 
 Under `ubuntu`'s home directory lives `make_user.sh`. Run it with
 ```
-sudo ./make_user.sh <username>
+sudo ./make_user.sh
 ```
-See comments in the script for what it does and how to use in case of error.
+It will ask you for info on the user. See comments in the script for what it does and how to use in case of error.
 
 # IPMI
 Note that one can use `ipmitool` from lwamaas to access the ipmis programmatically. It's nice. For example...
@@ -43,4 +43,4 @@ Current solution sans vnc on the head node is to tunnel the port 443 on the ipmi
 ```
 ssh -L 29443:<hostname-of-ipmi>:443 <some-user>@<some-gateway-node> -N
 ```
-And then go to web browser and go to `https://localhost:29443`. The https part is important. I don't think this works with the SOL console. Might need SOCKS proxy (or just get vnc on head node) for that....
+And then go to web browser and go to `https://localhost:29443`. The https part is important. I don't think this works with the SOL console. [SOCKS5 proxy](https://github.com/ovro-lwa/calim-ops/wiki/3-SOCKS5-proxy-over-SSH) also works well.
