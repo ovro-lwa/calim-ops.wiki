@@ -1,9 +1,9 @@
 # Ok this is very important
 **Do not ever run** `dnf update` or `yum update` without specifying particular packages. **This updates all packages and likely will break things.** Check with another person before installing software.
 
-# Intro
 The package manager for our redhat is dnf, it's a drop-in replacement for yum. If you add a new repo and the instruction tells you to run `dnf update`/`dnf upgrade`/`yum update`/`yum upgrade`, **do not**. Skip that step and go ahead to `dnf install`. It will pull the metadata from the new repo. `dnf makecache` is the command that actually pulls the metadata from all the repos.
 
+# Intro
 If you're a sudoer, you should be in the `wheel` group https://en.wikipedia.org/wiki/Wheel_(computing) on every node and should be able to `sudo` from anywhere. To add another user, use something like
 
 ```
