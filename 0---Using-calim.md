@@ -9,9 +9,14 @@ All calim nodes are accessible from `lwamaas`. Use the usual tunneling setting. 
 See [[ SOCKS5 proxy over SSH ]] for configuring a browser to use proxy for internal domains.
 
 ### Spaces
-In general, you can stick source code/environments in `/opt/devel/<username>/`. Keep usage in the home directory low if possible. **Current quota for each user is 3GB.** Run `du -sh .` under your home directory to see your current usage.
+`/home` and `/opt/` are NFS-mounted and shared across calim. In general, you can stick source code/environments in `/opt/devel/<username>/`. Keep usage in the home directory low. **Current quota for each user is 3GB.** See FAQ section for how to lower your home directory usage.
 
 On each node, there's currently `/data0x` for storing data (it does not have redundancy built in), and `/fast` is a fast scratch disk backed by NVMe. **Please move data off `/fast` when you are not doing active computations on them.**
+
+### Lustre
+is `/lustre`. Give https://docs.nersc.gov/performance/io/lustre/ a quick read. Important things to keep in mind are:
+- lustre does badly with lots of small (<1MB) files. It is also costly to store them. Do not store too many small files (e.g. source code) on lustre. Consider tarring if you must store lots of small files.
+- default quota is 18.63TB and 500000 files.
 
 # Software
 Most installed software executables are in `/opt/bin` or somewhere under `/opt`.
