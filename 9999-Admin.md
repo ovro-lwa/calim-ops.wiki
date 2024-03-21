@@ -28,6 +28,8 @@ Some of the more complicated maintenance tasks are done with ansible runbooks at
 # Disk quotas
 Home directory: see https://github.com/ovro-lwa/calim-ops/wiki/home-directory-quota-setup
 
+There's no quota on `/opt`.
+
 Lustre: https://docs.aws.amazon.com/fsx/latest/LustreGuide/lustre-quotas.html is pretty good docs. Currently I am only doing per-user quota.
 
 `lfs quota -u <username> /lustre` gives you quota for a certain user.
