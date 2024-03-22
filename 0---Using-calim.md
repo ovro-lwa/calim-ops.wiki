@@ -16,7 +16,7 @@ On each node, there's currently `/data0x` for storing data (it does not have red
 ### Lustre
 is `/lustre`. Give https://docs.nersc.gov/performance/io/lustre/ a quick read. Important things to keep in mind are:
 - lustre does badly with lots of small (<1MB) files. It is also costly to store them. Do not store too many small files (e.g. source code) on lustre. Consider tarring if you must store lots of small files.
-- default quota is 18.63TB and 500000 files.
+- default quota is 18.63TB and 500000 files. `lfs quota -h /lustre` should show usage.
 
 # Software
 Most installed software executables are in `/opt/bin` or somewhere under `/opt`.
