@@ -1,0 +1,21 @@
+# Striping
+### Data on MDT (DoM) for small files
+The following puts the first 0.5MB of each file (and files smaller than that) on the MDT. The rest lives with stripe count 1.
+```
+lfs setstripe -E 0.5M -L mdt -E -1 -c 1 .
+```
+(Ref https://jira.whamcloud.com/secure/attachment/28729/DOM_user_guide.pdf&ved=2ahUKEwifxJiphr6FAxWnHkQIHTjwBW0QFnoECCEQAQ&usg=AOvVaw1bdWkJq9kZo4O58xHA-J5L)
+
+# Troubleshooting
+### OSS/OST offline
+need to mark the OSTs as inactive on both the MGS and all the clients so that I/O don't hang.
+
+For each OST (do it for the right OST), on the MGS, do
+```
+[ubuntu@lwastormds ~]$ sudo lctl set_param osp.lstore-OST0004-osc-MDT0000.active=0
+```
+
+For clients, do (also change the OST number)
+```
+pdsh -w lwacalim[00-10] 'sudo lctl set_param osc.lstore-OST0004-*.active=0'
+```
