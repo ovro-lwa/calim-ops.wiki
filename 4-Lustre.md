@@ -1,4 +1,7 @@
 # Striping
+### pools
+There are a bunch of pools, oss1 - oss8, corresponding to each OST server. We try to put different subbands on different nodes.
+
 ### Data on MDT (DoM) for small files
 The following puts the first 0.5MB of each file (and files smaller than that) on the MDT. The rest lives with stripe count 1.
 ```
