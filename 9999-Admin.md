@@ -64,7 +64,7 @@ And then go to web browser and go to `https://localhost:29443`. The https part i
 # DNS server on lwacalimhead
 Redhat IdM uses BIND (named) which serves as a DNS. To add an entry, do, for example
 ```
-ipa dnsrecord-add
+$ ipa dnsrecord-add
 Record name: rabbitmq
 Zone name: calim.mcs.pvt
 Please choose a type of DNS resource record to be added
