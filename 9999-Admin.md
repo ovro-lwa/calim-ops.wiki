@@ -60,3 +60,18 @@ Current solution sans vnc on the head node is to tunnel the port 443 on the ipmi
 ssh -L 29443:<hostname-of-ipmi>:443 <some-user>@<some-gateway-node> -N
 ```
 And then go to web browser and go to `https://localhost:29443`. The https part is important. I don't think this works with the SOL console. [SOCKS5 proxy](https://github.com/ovro-lwa/calim-ops/wiki/3-SOCKS5-proxy-over-SSH) also works well.
+
+# DNS server on lwacalimhead
+Redhat IdM uses BIND (named) which serves as a DNS. To add an entry, do, for example
+```
+ipa dnsrecord-add
+Record name: rabbitmq
+Zone name: calim.mcs.pvt
+Please choose a type of DNS resource record to be added
+The most common types for this type of zone are: A, AAAA
+
+DNS resource record type: A
+A IP Address: 10.41.0.74
+  Record name: rabbitmq
+  A record: 10.41.0.74
+```
