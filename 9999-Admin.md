@@ -14,6 +14,8 @@ Don't forget lwacalimhead too. To find out who the other sudoers are, `sudo lid 
 # Make new user
 Users are managed with RedHat IdM [https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_identity_management/index](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_identity_management/index). It's basically LDAP + Kerberos + TLS + DNS. The management node is lwacalimhead (which is also the authoritative DNS server for the calim.mcs.pvt domain). User credentials are synchronized across the cluster and used by sssd to authenticate users.
 
+Do not add non-privileged user keys to the `ubuntu` user.
+
 To make new user, first `su ubuntu` to become the ubuntu user.
 
 Under `ubuntu`'s home directory lives `make_user.sh`. Run it with
