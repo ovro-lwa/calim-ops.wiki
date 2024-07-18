@@ -22,3 +22,7 @@ For clients, do (also change the OST number)
 ```
 pdsh -w lwacalim[00-10] 'sudo lctl set_param osc.lstore-OST0004-*.active=0'
 ```
+
+
+### the lustre systemctl service on OSSs
+It manages the mounting of OSTs. So if you don't see an OST mounted (say, in `df`), try `systemctl status lustre` to see what happened. And `systemctl restart lustre` if needed to mount the necessary OSTs.
