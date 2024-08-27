@@ -136,3 +136,38 @@ Start database:<br>
 
 Check status with: `pdsh -w lwacalim09 'sudo systemctl status slurmd'`
 
+
+### Get UIDs to Align Across Nodes
+
+We are using UID 387
+
+`pdsh -w lwacalim[00-10] 'sudo groupmod -g 387 slurm'`
+
+`pdsh -w lwacalim[00-10] 'sudo usermod -u 387 -g 387 slurm; sudo chown -R slurm:slurm /var/log/slurm /var/run/slurm'`
+
+`pdsh -w lwacalim[00-10] "sudo chown -R slurm:slurm /etc/slurm"`
+
+`pdsh -w lwacalim[00-10] 'sudo systemctl restart slurmd'`
+
+`sudo systemctl restart slurmctld`
+
+`sudo systemctl restart slurmdbd`
+
+See logs: `sudo tail -f /var/log/slurm/slurmd.log`
+
+
+### Configure Firewall
+
+Check the status of the firewall with `sudo systemctl status firewalld`
+
+Add ports to the firewall:
+   - `sudo firewall-cmd --permanent --zone=public --add-port=6817/tcp`
+   - `sudo firewall-cmd --reload`
+   - `sudo firewall-cmd --permanent --zone=public --add-port=6819/tcp`
+   - `sudo firewall-cmd --reload`
+
+
+### Configure CGroup
+
+Create file `/etc/slurm/cgroup.conf` with contents [https://github.com/SchedMD/slurm/blob/master/etc/cgroup.conf.example](https://github.com/SchedMD/slurm/blob/master/etc/cgroup.conf.example)
+
