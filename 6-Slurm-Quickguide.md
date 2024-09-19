@@ -114,7 +114,7 @@ will have the following output in the log.out
 
 To do small tests and analysis interactively on the compute node, use:
 ```bash
-srun --time=03:00:00 --cpus-per-task=<N cpu> -mem=16G --pty bash
+srun --time=03:00:00 --cpus-per-task=<N cpu> --mem=16G --pty bash
 ```
 it will give you three hour access to the bash on any compute node if the resource is available.
 
