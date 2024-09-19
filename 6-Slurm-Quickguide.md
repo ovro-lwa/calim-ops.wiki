@@ -1,5 +1,7 @@
 ## Using Slurm
 
+⚠️ After finishing, always do squeue to check if the job is still in the status of R (running), if yes, do scancel to end the session, and release the resource to the system.
+
 ### 
 
 ### Resource
