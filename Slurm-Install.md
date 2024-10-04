@@ -171,3 +171,16 @@ Add ports to the firewall:
 
 Create file `/etc/slurm/cgroup.conf` with contents [https://github.com/SchedMD/slurm/blob/master/etc/cgroup.conf.example](https://github.com/SchedMD/slurm/blob/master/etc/cgroup.conf.example)
 
+
+### Set Up Partitions
+
+Edited the PartitionName lines in `/etc/slurm/slurm.conf` to read:
+
+`PartitionName=general Nodes=ALL Default=YES MaxTime=INFINITE State=UP PriorityTier=1 PreemptMode=requeue`
+
+`PartitionName=solar Nodes=lwacalim[06-10] MaxTime=INFINITE State=UP PriorityTier=2 PreemptMode=off`
+
+`PartitionName=nointerrupt Nodes=lwacalim[00-05] MaxTime=INFINITE State=UP PriorityTier=1 PreemptMode=off`
+
+Copied the modified `slurm.conf` file to each node.
+
