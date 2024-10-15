@@ -174,13 +174,16 @@ Create file `/etc/slurm/cgroup.conf` with contents [https://github.com/SchedMD/s
 
 ### Set Up Partitions
 
-Edited the PartitionName lines in `/etc/slurm/slurm.conf` to read:
+Edited the COMPUTE NODES section in `/etc/slurm/slurm.conf` to read:
 
-`PartitionName=general Nodes=ALL Default=YES MaxTime=INFINITE State=UP PriorityTier=1 PreemptMode=requeue`
-
-`PartitionName=solar Nodes=lwacalim[06-10] MaxTime=INFINITE State=UP PriorityTier=2 PreemptMode=off`
-
-`PartitionName=nointerrupt Nodes=lwacalim[00-05] MaxTime=INFINITE State=UP PriorityTier=1 PreemptMode=off`
+```
+PreemptMode=requeue
+PreemptType=preempt/partition_prio
+NodeName=lwacalim[00-10] CPUs=40 RealMemory=400000 State=UNKNOWN
+PartitionName=general Nodes=ALL Default=YES MaxTime=INFINITE State=UP PriorityTier=1 PreemptMode=requeue Shared=NO
+PartitionName=solar Nodes=lwacalim[06-10] MaxTime=INFINITE State=UP PriorityTier=2 PreemptMode=off Shared=NO
+PartitionName=nointerrupt Nodes=lwacalim[00-05] MaxTime=INFINITE State=UP PriorityTier=1 PreemptMode=off Shared=NO
+```
 
 Copied the modified `slurm.conf` file to each node.
 
