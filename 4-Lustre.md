@@ -1,3 +1,7 @@
+# General
+
+The definitive guide for lustre is at https://doc.lustre.org/lustre_manual.xhtml.
+
 # Striping
 ### pools
 There are a bunch of pools, oss1 - oss8, corresponding to each OST server. We try to put different subbands on different nodes.
@@ -8,6 +12,16 @@ The following puts the first 0.5MB of each file (and files smaller than that) on
 lfs setstripe -E 0.5M -L mdt -E -1 -c 1 .
 ```
 (Ref https://jira.whamcloud.com/secure/attachment/28729/DOM_user_guide.pdf&ved=2ahUKEwifxJiphr6FAxWnHkQIHTjwBW0QFnoECCEQAQ&usg=AOvVaw1bdWkJq9kZo4O58xHA-J5L)
+
+# Checking quotas
+
+See how much people are using:
+
+`for u in *; do sudo lfs quota -h -u $u /lustre; done`
+
+Within a single sub-directory, just do:
+
+`du -sh *` (and wait).
 
 # Troubleshooting
 ### OSS/OST offline
