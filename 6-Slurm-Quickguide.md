@@ -50,7 +50,7 @@ srun ./my_executable
 Slurm will put this into the queue, and when the resource is available, this job will run on *one node*
 
 
-# Multi-node job
+## Multi-node job
 
 Will have ntasks and ntasks-per-node to set the resource to apply
 
@@ -120,3 +120,6 @@ it will give you three hour access to the bash on any compute node if the resour
 
 ⚠️ After finishing, always do `squeue` to check if the job is still in the status of R (running), if yes, do `scancel` to end the session, and release the resource to the system.
 
+## Resolving Drained Nodes
+
+Sometimes nodes get stuck in a "drained" state, precluding jobs from running. This state can be cleared with the command `sudo scontrol update nodename=lwacalim10 state=resume` (replace lwacalim10 with the name of the affected node). 
