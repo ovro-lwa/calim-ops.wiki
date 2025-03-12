@@ -37,6 +37,23 @@ For clients, do (also change the OST number)
 pdsh -w lwacalim[00-10] 'sudo lctl set_param osc.lstore-OST0004-*.active=0'
 ```
 
-
 ### the lustre systemctl service on OSSs
 It manages the mounting of OSTs. So if you don't see an OST mounted (say, in `df`), try `systemctl status lustre` to see what happened. And `systemctl restart lustre` if needed to mount the necessary OSTs.
+
+### Migrate data between OSTs
+
+The file system is distributed across OSTs (Object Storage Targets). The stripe count is set to 1, which means that each file is written to a single OST (with redundancy somehow?). Details on usage and striping in https://wiki.lustre.org/Configuring_Lustre_File_Striping.
+
+To see where a given directory is laid out on the file system, use `getstripe`:
+```
+> lfs getstripe -d /lustre/pipeline/slow/55MHz
+stripe_count:  1 stripe_size:   1048576 pattern:       raid0 stripe_offset: -1 pool:          oss05
+```
+
+It is possible that the distribution of data across OSTs can become imbalanced. This is especially true if the strip count is 1 (if larger than 1, then individual large files can be split up). If the imbalance between OSTs is larger than a threshold value (default 17%), then lustre will write *new* files to OSTs with low utilization. Details at https://safe.nrao.edu/wiki/bin/view/HPC/LustreRoundRobin.
+
+On lwastor00, we can set a param to define the imbalance threshold (in this case to 10%). If imbalance between OSTs is larger, then it will automatically redistribute:
+```
+sudo lctl set_param *.*.qos_threshold_rr=10
+```
+Moving written data between OSTs is called `migration` and usage is described at https://wiki.lustre.org/Handling_Full_OSTs.
