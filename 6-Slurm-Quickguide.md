@@ -123,3 +123,37 @@ it will give you three hour access to the bash on any compute node if the resour
 ## Resolving Drained Nodes
 
 Sometimes nodes get stuck in a "drained" state, precluding jobs from running. This state can be cleared with the command `sudo scontrol update nodename=lwacalim10 state=resume` (replace lwacalim10 with the name of the affected node). 
+
+## Setup of Partitions
+
+We have five partitions to support a variety of workloads. To see them (and their state):
+
+```
+> sinfo
+PARTITION       AVAIL  TIMELIMIT  NODES  STATE NODELIST
+general*           up   infinite     11   idle lwacalim[00-10]
+lowprio            up   infinite     11   idle lwacalim[00-10]
+lowprio_limited    up   infinite      7   idle lwacalim[04-10]
+solar              up   infinite      5   idle lwacalim[05-09]
+nointerrupt        up   infinite      6   idle lwacalim[00-04,10]
+```
+
+If a job is submitted without a partition specified, then it goes to `general`.
+
+## Gracefully Suspending slurm processing
+
+If we need to prioritize the Cal-Im cluster for any specific purpose (e.g., the REASON test), we can suspend slurm scheduling. This will set the nodes into a `DRAIN` state, which will continue any ongoing job but accept not new jobs. To suspend processing:
+
+```
+sudo scontrol update PartitionName=lowprio_limited State=DRAIN
+```
+
+Repeat for all partitions.
+
+To bring them back:
+
+```
+sudo scontrol update PartitionName=lowprio_limited State=UP
+```
+
+Repeat for all partitions.
