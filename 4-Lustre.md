@@ -57,3 +57,11 @@ On lwastor00, we can set a param to define the imbalance threshold (in this case
 sudo lctl set_param *.*.qos_threshold_rr=10
 ```
 Moving written data between OSTs is called `migration` and usage is described at https://wiki.lustre.org/Handling_Full_OSTs.
+
+### OST failure
+
+Yuping documented steps to manage a failure of an OST in https://github.com/ovro-lwa/lwa-issues/issues/543.
+
+In short, you need to go to `lwastormds` and `sudo lctl set_param osp.lstore-<OSTname>*.active=0`. Then on cal-im, mark OST in the clients with `pdsh -w lwacalim[00-10] 'sudo lctl set_param osc.lstore-<OSTname>*.active=0'`
+
+If you want the data recorders assigned to that OST to continue recording, you need to map it to another OST. On cal-im, go to `/lustre/pipeline/slow`, then figure out which subbands were affected. Then `sudo lfs setstripe --pool <newoss> <subband name>`. Keep track of this, so you can put it back when the OST is brought back up.
