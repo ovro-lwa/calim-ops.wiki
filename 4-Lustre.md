@@ -23,6 +23,14 @@ Within a single sub-directory, just do:
 
 `du -sh *` (and wait).
 
+# Setting quotas
+
+Set the quota like so:
+
+`sudo lfs setquota -u <username> -b 25T -B 50T /lustre/`
+
+The hard limit in bytes (-B) must be higher than the soft limit (-b). Setting any limit to 0 means "no limit".
+
 # Troubleshooting
 ### OSS/OST offline
 need to mark the OSTs as inactive on both the MGS and all the clients so that I/O don't hang.
