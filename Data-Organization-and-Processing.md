@@ -10,11 +10,12 @@ Raw telescope data are initially managed by the "pipeline" user account and subs
 
 **Standard User Quota:** 25 TB per user account
 
-**Pipeline User Quota:** 150 TB for specialized pipeline accounts:
-- `pipeline` — Primary telescope data management
-- `solarpipe` — Solar observation processing
-- `mmodepipe` — M-mode analysis pipeline  *TBD*
-- `cosmopipe` — Cosmology data processing  *TBD*
+**Pipeline User Quota:** 150 TB for specialized pipeline accounts (notional):
+- `pipeline` — Primary telescope data management and curation (see below)
+- `solarpipe` — Solar observation processing (150 TB)
+- `mmodepipe` — M-mode analysis pipeline (200 TB)
+- `21cmpipe` — Cosmology data processing (150 TB)
+- `exopipe` - Exoplanet and stellar (150 TB)
 
 These enhanced quotas support the substantial storage requirements of pipelines for large-scale scientific analyses and a broader user groups.
 
