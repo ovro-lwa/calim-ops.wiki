@@ -8,7 +8,7 @@ The ultimate goal is for real-time pipelines to process raw data into a series o
 
 Raw telescope data are initially managed by the "pipeline" user account and subsequently moved into specialized directories based on analysis requirements. 
 
-**Standard User Quota:** 25 TB per user account
+**Standard User Quota:** 25 TB per user account (with some exceptions)
 
 **Pipeline User Quota:** 150 TB for specialized pipeline accounts (notional):
 - `pipeline` — Primary telescope data management and curation (see below)
