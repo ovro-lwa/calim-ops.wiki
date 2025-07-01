@@ -16,6 +16,7 @@ Raw telescope data are initially managed by the "pipeline" user account and subs
 - `mmodepipe` — M-mode analysis pipeline (200 TB)
 - `21cmpipe` — Cosmology data processing (150 TB)
 - `exopipe` - Exoplanet and stellar (150 TB)
+- `reasonpipe` - REASON experiment data (50 TB)
 
 These enhanced quotas support the substantial storage requirements of pipelines for large-scale scientific analyses and a broader user groups.
 
