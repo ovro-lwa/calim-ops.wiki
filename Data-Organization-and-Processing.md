@@ -30,15 +30,15 @@ These enhanced quotas support the substantial storage requirements of pipelines 
 - `/lustre/pipeline/slow-averaged` — Optional longer visibility buffer for data averaged in frequency *currently inactive*
 
 **Calibration and QA Data:**
-- `/lustre/pipeline/calibration` — Slow visibility data saved during calibrator transits (daily)
+- `/lustre/pipeline/calibration` — Slow visibility data saved during calibrator transits (daily) from late 2023 through 2025.
 - `/lustre/pipeline/nighttime_calibration` — As above, but 5 AM calibration scans (maintained for Gregg's analysis workflows)
 - `/lustre/pipeline/dynspec` — Dynamic spectrum FITS files to measure RFI (daily)
 
 **Special visibility data:**
-- `/lustre/pipeline/night-time/` — Backlog of select slow visibility data during night (including calibration files). Focus on >40 MHz and cosmology applications (excludes time averaging)
-- `/lustre/pipeline/night-time/averaged` — As above, but averaged in frequency, so includes more time on sky
+- `/lustre/pipeline/night-time/` — A few days in March 2024 at full resolution for m-mode analysis (excluding the averaged subfolder; see next item).
+- `/lustre/pipeline/night-time/averaged` — Backlog of selected slow visibility data, averaged in frequency by a factor of 4, covering the period from late 2023 through the present (2025).
 - `/lustre/pipeline/S250206dm` — Event-specific data related to LIGO gravitational wave event S250206dm
-- `/lustre/pipeline/cosmology` — 2025 cosmology research data at full frequency resolution
+- `/lustre/pipeline/cosmology` — Full-resolution cosmology research data (>40 MHz, no frequency averaging) collected to date.
 
 **Development:**
 - `/lustre/pipeline/images_test` — Test images from real-time pipeline development and custom analysis routines
