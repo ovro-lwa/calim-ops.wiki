@@ -73,3 +73,7 @@ Yuping documented steps to manage a failure of an OST in https://github.com/ovro
 In short, you need to go to `lwastormds` and `sudo lctl set_param osp.lstore-<OSTname>*.active=0`. Then on cal-im, mark OST in the clients with `pdsh -w lwacalim[00-10] 'sudo lctl set_param osc.lstore-<OSTname>*.active=0'`
 
 If you want the data recorders assigned to that OST to continue recording, you need to map it to another OST. On cal-im, go to `/lustre/pipeline/slow`, then figure out which subbands were affected. Then `sudo lfs setstripe --pool <newoss> <subband name>`. Keep track of this, so you can put it back when the OST is brought back up.
+
+### Setting Up Server 
+
+If we replace the chassis (e.g., as for lwastor05) and the OS and data drives are transferred in, then the set up should mostly be related to networking and lustre config. This issue describes some steps: https://github.com/ovro-lwa/lwa-issues/issues/638.
