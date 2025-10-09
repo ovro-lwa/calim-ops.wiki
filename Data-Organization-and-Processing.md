@@ -35,7 +35,7 @@ These enhanced quotas support the substantial storage requirements of pipelines 
 - `/lustre/pipeline/dynspec` — Dynamic spectrum FITS files to measure RFI (daily)
 
 **Special visibility data:**
-- `/lustre/pipeline/night-time/` — A few days in March 2024 at full resolution for m-mode analysis (excluding the averaged subfolder; see next item).
+- `/lustre/pipeline/night-time/non-averaged` — A few days in March 2024 at full resolution for m-mode analysis.
 - `/lustre/pipeline/night-time/averaged` — Backlog of selected slow visibility data, averaged in frequency by a factor of 4, covering the period from late 2023 through the present (2025).
 - `/lustre/pipeline/S250206dm` — Event-specific data related to LIGO gravitational wave event S250206dm
 - `/lustre/pipeline/cosmology` — Full-resolution cosmology research data (>40 MHz, no frequency averaging) collected to date.
