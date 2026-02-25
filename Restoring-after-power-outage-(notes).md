@@ -22,3 +22,8 @@
   - Bad shutdown may leave files at lwacalim[xx]:/fast/pipeline/temp/*. Clear them, and restart services.
   - Beamformers may have a port collision due to new solar dynamic spectrum feature.
 - Check on slurm and cronjobs at pipeline@lwacalim10
+- Lustre
+  - Verify that 40G network interfaces are working on all lwastor[xx] servers
+  - Verify that client service on lwastor[xx] servers is working with "systemctl status lustre"
+  - Verify state of OSTs is "FULL" or "IDL" with "sudo lctl get_param osc.lstore-OST000?-osc-*.state"
+  - Verify that all OSTs show up with "lfs df -h /lustre". It should include MDT0000, OST00000 - OST0017 (hex-based numbering). If there is a gap, then a server may not be connected.
