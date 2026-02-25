@@ -21,7 +21,8 @@
   - Restart data recorders, as in standard procedure.
   - Bad shutdown may leave files at lwacalim[xx]:/fast/pipeline/temp/*. Clear them, and restart services.
   - Beamformers may have a port collision due to new solar dynamic spectrum feature.
-- Check on slurm and cronjobs at pipeline@lwacalim10
+- Start slurmd on cal-im servers with "sudo systemctl start slurmd.service"
+- Check that cronjobs are running as specificed under pipeline@lwacalim10.
 - Lustre
   - Verify that 40G network interfaces are working on all lwastor[xx] servers
   - Verify that client service on lwastor[xx] servers is working with "systemctl status lustre"
