@@ -25,6 +25,7 @@
 - Check that cronjobs are running as specificed under pipeline@lwacalim10.
 - Lustre
   - Verify that 40G network interfaces are working on all lwastor[xx] servers
+  - Check /etc/modprob/lnet.conf and verify that it has names set up correctly. 40 Gb interfaces are on 10.41.*.*.
   - Verify that client service on lwastor[xx] servers is working with "systemctl status lustre"
   - Verify state of OSTs is "FULL" or "IDL" with "sudo lctl get_param osc.lstore-OST000?-osc-*.state"
   - Verify that all OSTs show up with "lfs df -h /lustre". It should include MDT0000, OST00000 - OST0017 (hex-based numbering). If there is a gap, then a server may not be connected.
