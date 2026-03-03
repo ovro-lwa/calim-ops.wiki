@@ -29,3 +29,4 @@
   - Verify that client service on lwastor[xx] servers is working with "systemctl status lustre"
   - Verify state of OSTs is "FULL" or "IDL" with "sudo lctl get_param osc.lstore-OST000?-osc-*.state"
   - Verify that all OSTs show up with "lfs df -h /lustre". It should include MDT0000, OST00000 - OST0017 (hex-based numbering). If there is a gap, then a server may not be connected.
+  - Check that `/lustre` is mounted on each of lwacalim[00-10]
