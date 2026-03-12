@@ -120,9 +120,35 @@ it will give you three hour access to the bash on any compute node if the resour
 
 ⚠️ After finishing, always do `squeue` to check if the job is still in the status of R (running), if yes, do `scancel` to end the session, and release the resource to the system.
 
-## Resolving Drained Nodes
+## Resolving Down state for nodes
 
-Sometimes nodes get stuck in a "drained" state, precluding jobs from running. This state can be cleared with the command `sudo scontrol update nodename=lwacalim10 state=resume` (replace lwacalim10 with the name of the affected node). 
+Sometimes nodes will have a STATE of "down". E.g.:
+
+```
+> sinfo
+PARTITION       AVAIL  TIMELIMIT  NODES  STATE NODELIST
+general*           up   infinite      1  idle* lwacalim06
+general*           up   infinite      2  down* lwacalim[00-01]
+general*           up   infinite      8   idle lwacalim[02-05,07-10]
+lowprio            up   infinite      1  idle* lwacalim06
+lowprio            up   infinite      2  down* lwacalim[00-01]
+lowprio            up   infinite      8   idle lwacalim[02-05,07-10]
+lowprio_limited    up   infinite      1  idle* lwacalim06
+lowprio_limited    up   infinite      6   idle lwacalim[04-05,07-10]
+solar              up   infinite      1  idle* lwacalim06
+solar              up   infinite      4   idle lwacalim[05,07-09]
+nointerrupt        up   infinite      2  down* lwacalim[00-01]
+nointerrupt        up   infinite      4   idle lwacalim[02-04,10]
+
+```
+
+This will prevent those nodes from running jobs. To clear this state, use this command:
+
+```
+sudo scontrol update nodename=lwacalim10 state=resume
+```
+
+for each node that is affected.
 
 ## Setup of Partitions
 
@@ -142,7 +168,7 @@ If a job is submitted without a partition specified, then it goes to `general`.
 
 ## Gracefully Suspending slurm processing
 
-If we need to prioritize the Cal-Im cluster for any specific purpose (e.g., the REASON test), we can suspend slurm scheduling. This will set the nodes into a `DRAIN` state, which will continue any ongoing job but accept not new jobs. To suspend processing:
+If we need to prioritize the Cal-Im cluster for any specific purpose (e.g., the REASON test), we can suspend slurm scheduling. This will set the nodes into a `DRAIN` state, which will continue any ongoing job but accept not new jobs. To suspend processing, log in as pipeline user, then:
 
 ```
 sudo scontrol update PartitionName=lowprio_limited State=DRAIN
