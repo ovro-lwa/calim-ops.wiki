@@ -22,6 +22,7 @@
   - Bad shutdown may leave files at lwacalim[xx]:/fast/pipeline/temp/*. Clear them, and restart services.
   - Beamformers may have a port collision due to new solar dynamic spectrum feature.
   - Check that network interfaces are up and correct with `ip -br address`
+  - Set [MTU to support](https://github.com/ovro-lwa/lwa-issues/issues/641#issuecomment-4077702047) jumbo x-engine packets (9000)
 - Start slurmd on cal-im servers with "sudo systemctl start slurmd.service"
 - Check that cronjobs are running as specificed under pipeline@lwacalim10.
 - Lustre
