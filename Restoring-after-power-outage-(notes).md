@@ -32,3 +32,7 @@
   - Verify state of OSTs is "FULL" or "IDL" with "sudo lctl get_param osc.lstore-OST000?-osc-*.state"
   - Verify that all OSTs show up with "lfs df -h /lustre". It should include MDT0000, OST00000 - OST0017 (hex-based numbering). If there is a gap, then a server may not be connected.
   - Check that `/lustre` is mounted on each of lwacalim[00-10]
+- Check time stamps on recorded visibility files
+  - An offset in time stamps may occur and complicate analysis.
+  - NTP server on cal-im may not be running automatically. Check that (see github issue).
+  - A reprogram of SNAPs, restart of x-engines, and restart of DRs may resolve this.
