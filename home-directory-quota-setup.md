@@ -1,3 +1,4 @@
+- Go to lwacalimhead
 - Remount `/home` with `uquota` in fstab
 - Set up from `sudo xfs-quota -X` -- where there's not soft limit and only hard limit. https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/xfsquota
 - Source the following from everyone's `.bash_profile`
